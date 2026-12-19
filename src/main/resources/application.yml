@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: sse-library-back-java
+  profiles:
+    default: bootstrap
+  servlet:
+    multipart:
+      max-file-size: 160MB
+      max-request-size: 200MB
+  sql:
+    init:
+      mode: never
+
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${SERVER_PORT:8081}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      show-components: always
+      probes:
+        enabled: true
+  health:
+    mail:
+      enabled: false
+
+library:
+  oss:
+    bucket-name: ${OSS_BUCKET_NAME:}
+    region: ${OSS_REGION:}
+    endpoint: ${OSS_ENDPOINT:}
+    access-key-id: ${OSS_ACCESS_KEY_ID:}
+    access-key-secret: ${OSS_ACCESS_KEY_SECRET:}
+    read-url-expiration: ${OSS_READ_URL_EXPIRATION:1h}
+  milvus:
+    address: ${MILVUS_ADDRESS:127.0.0.1:19530}
+    knowledge-collection: knowledge_base_with_dim_1152
+    book-collection: book_recommendation_dim_1152
+    vector-dimension: 1152
+  dashscope:
+    api-key: ${DASHSCOPE_API_KEY:}
+    model: ${DASHSCOPE_MODEL:qwen-plus}
+    endpoint: ${DASHSCOPE_ENDPOINT:https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions}
+    embedding-model: ${DASHSCOPE_EMBEDDING_MODEL:qwen3-vl-embedding}
+    embedding-endpoint: ${DASHSCOPE_EMBEDDING_ENDPOINT:https://dashscope.aliyuncs.com/api/v1/services/embeddings/multimodal-embedding/multimodal-embedding}
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiration: 24h
+    issuer: sse-library
+  email:
+    from-address: ${SMTP_FROM_ADDRESS:}

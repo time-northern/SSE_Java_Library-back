@@ -1,0 +1,55 @@
+# 复制本文件为同目录的 application-local.yml，再填写实际值。
+# 参考原 Go 项目的 config/config.yml。这里的值全部为示例。
+server:
+  address: 127.0.0.1
+  port: 8081
+
+spring:
+  datasource:
+    # datasource.host、port、database 合并成 JDBC URL。
+    # 按实际情况替换 YOUR_DATABASE，保留 URL 的其余格式。
+    url: "jdbc:mysql://127.0.0.1:3306/YOUR_DATABASE?characterEncoding=UTF-8&connectionTimeZone=LOCAL"
+    username: "YOUR_DB_USERNAME"
+    password: "YOUR_DB_PASSWORD"
+  data:
+    redis:
+      # 对应原 redis.addr 的主机和端口。
+      host: 127.0.0.1
+      port: 6379
+      password: ""
+      database: 0
+  mail:
+    host: smtp.qq.com
+    port: 465
+    username: ""
+    password: ""
+    properties:
+      # 465 使用 SSL；如实际服务采用 587/STARTTLS，则按服务配置调整。
+      mail.smtp.ssl.enable: true
+      mail.smtp.starttls.enable: false
+
+library:
+  oss:
+    # 阿里云 OSS Bucket 的名称及地域 ID，例如 cn-hangzhou。
+    # endpoint 留空时，按地域生成 https://oss-<region>.aliyuncs.com。
+    bucket-name: ""
+    region: ""
+    endpoint: ""
+    access-key-id: ""
+    access-key-secret: ""
+    read-url-expiration: 1h
+  milvus:
+    # 对应原 milvus.address。集合名与维度继承 application.yml。
+    address: "127.0.0.1:19530"
+  dashscope:
+    api-key: ""
+    model: qwen-plus
+    endpoint: "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
+    embedding-model: qwen3-vl-embedding
+    embedding-endpoint: "https://dashscope.aliyuncs.com/api/v1/services/embeddings/multimodal-embedding/multimodal-embedding"
+  jwt:
+    # 后续认证模块使用，作为保密的独立密钥；兼容旧 JWT 的策略待确认。
+    secret: ""
+  email:
+    # 对应原 email.from_address。
+    from-address: ""
